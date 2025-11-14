@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Rezervasyon ve Vitrin Altyapısı - MANQUEE CRUISES</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slayt 1 - Kapak -->
+        <section class="slide slide-cover" data-slide="1">
+            <div class="slide-content">
+                <div class="cover-content">
+                    <h1 class="cover-title">Modern Rezervasyon ve Vitrin Altyapısı</h1>
+                    <h2 class="cover-subtitle">Hızlı, Güvenli, Dayanıklı ve Kolay Yönetilebilir Sistem Tasarımı</h2>
+                    <div class="cover-footer">
+                        <div class="cover-info">
+                            <p><strong>Firma Adı:</strong> MANQUEE CRUISES</p>
+                            <p><strong>Tarih:</strong> <span id="current-date"></span></p>
+                            <p><strong>Sunumu Hazırlayan:</strong> Teknik Ekip</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 2 - Yönetici Özeti -->
+        <section class="slide" data-slide="2">
+            <div class="slide-content">
+                <h2 class="slide-title">Yönetici Özeti</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Hedefimiz:</h3>
+                        <ul class="feature-list">
+                            <li>Her zaman hızlı</li>
+                            <li>Güvenli</li>
+                            <li>Sunucu çökse bile vitrin kısmı çalışmaya devam eden</li>
+                            <li>Teknik bilgi gerektirmeden yönetilebilen bir altyapı</li>
+                        </ul>
+                        <p class="highlight-text">Özellikle yat kiralama ve rezervasyon süreçlerine odaklı.</p>
+                    </div>
+                    <div class="content-card">
+                        <h3>Amaç:</h3>
+                        <ul class="feature-list">
+                            <li>Gelir kaybını azaltmak</li>
+                            <li>Müşteri deneyimini iyileştirmek</li>
+                            <li>Operasyon ekibini rahatlatmak</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 3 - Neden Böyle Bir Mimariye İhtiyaç Var? -->
+        <section class="slide" data-slide="3">
+            <div class="slide-content">
+                <h2 class="slide-title">Neden Böyle Bir Mimariye İhtiyaç Var?</h2>
+                <div class="content-grid">
+                    <div class="content-card problem-card">
+                        <h3>Sektörde sık görülen problemler:</h3>
+                        <ul class="problem-list">
+                            <li>Yüksek sezonda yavaşlayan veya açılmayan siteler</li>
+                            <li>Tek sunucuya bağımlılık, çökünce her şeyin gitmesi</li>
+                            <li>Güvenlik açıkları ve kart bilgisi riski</li>
+                            <li>İçerik ve fiyat güncellemelerinde yazılımcıya bağımlılık</li>
+                        </ul>
+                    </div>
+                    <div class="content-card solution-card">
+                        <h3>Bizim yaklaşımımız:</h3>
+                        <ul class="solution-list">
+                            <li>Statik vitrin + CDN ile hız</li>
+                            <li>Çok katmanlı güvenlik</li>
+                            <li>Ana sunucudan bağımsız çalışan vitrin</li>
+                            <li>Kolay yönetim paneli</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 4 - Genel Mimari Bakış -->
+        <section class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2 class="slide-title">Genel Mimari Bakış</h2>
+                <div class="architecture-diagram">
+                    <div class="arch-layer security-layer">
+                        <div class="layer-label">Güvenlik Katmanları</div>
+                        <div class="layer-items">
+                            <span>WAF</span>
+                            <span>SSL</span>
+                            <span>Bot Filtreleme</span>
+                        </div>
+                    </div>
+                    <div class="arch-layer main-layers">
+                        <div class="layer-item">
+                            <div class="layer-icon">🌐</div>
+                            <h3>Vitrin Site (Statik)</h3>
+                        </div>
+                        <div class="layer-item">
+                            <div class="layer-icon">⚙️</div>
+                            <h3>Uygulama & Müşteri Paneli (Dinamik)</h3>
+                        </div>
+                        <div class="layer-item">
+                            <div class="layer-icon">💾</div>
+                            <h3>Veri & Medya (Veritabanı + Depolama + CDN)</h3>
+                        </div>
+                    </div>
+                    <div class="arch-layer backend-layer">
+                        <div class="layer-label">Arka Plan</div>
+                        <div class="layer-items">
+                            <span>Bellek Tabanlı Hızlandırma</span>
+                            <span>Görev Kuyruğu</span>
+                            <span>İzleme ve Loglama</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 5 - Veriler Nerede? -->
+        <section class="slide" data-slide="5">
+            <div class="slide-content">
+                <h2 class="slide-title">Veriler Nerede?</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-icon">🗄️</div>
+                        <h3>Yönetilen Veritabanı (Yapısal Veriler)</h3>
+                        <ul class="feature-list">
+                            <li>Yatlar, fiyatlar, müşteriler, rezervasyonlar</li>
+                            <li>Otomatik yedekleme</li>
+                            <li>Yük altında ölçeklenebilir</li>
+                            <li>Bakım yükü minimum</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">☁️</div>
+                        <h3>Global Depolama + CDN (Medya)</h3>
+                        <ul class="feature-list">
+                            <li>Fotoğraf ve belgeler bulutta</li>
+                            <li>Sınırsız ölçeklenme</li>
+                            <li>Dünyanın her yerinden hızlı erişim</li>
+                            <li>Sunucu diski dolmaz</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 6 - Sunucu (VDS) Üzerinde Neler Var? -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <h2 class="slide-title">Sunucu (VDS) Üzerinde Neler Var?</h2>
+                <div class="server-diagram">
+                    <div class="server-box">
+                        <h3>Güçlü Fiziksel Altyapı</h3>
+                        <div class="server-components">
+                            <div class="component-item">
+                                <div class="component-icon">📊</div>
+                                <p>İçerik & Veri Yönetim Paneli</p>
+                            </div>
+                            <div class="component-item">
+                                <div class="component-icon">🔧</div>
+                                <p>Uygulama / Müşteri İşlemleri Katmanı</p>
+                            </div>
+                            <div class="component-item">
+                                <div class="component-icon">⚡</div>
+                                <p>Bellek Tabanlı Hızlandırma & Görev Kuyruğu</p>
+                            </div>
+                        </div>
+                        <div class="important-note">
+                            <strong>Önemli not:</strong> Bu sunucu doğrudan dış dünyaya açık değil. Önünde gelişmiş güvenlik katmanı mevcut.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 7 - Yönetim Paneli -->
+        <section class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2 class="slide-title">Yönetim Paneli: Kontrol Merkezi</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Teknik bilgisi olmayan kullanıcılar bile yönetebilir:</h3>
+                        <ul class="feature-list">
+                            <li>Yat bilgileri</li>
+                            <li>Fiyatlar ve kampanyalar</li>
+                            <li>Metin içerikler</li>
+                            <li>Rezervasyonlar</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Standartlaştırılmış API:</h3>
+                        <ul class="feature-list">
+                            <li>Diğer sistemlerle sağlıklı veri alışverişi</li>
+                            <li>Tutarlı ve hatasız veri okuma</li>
+                        </ul>
+                        <div class="result-box">
+                            <h4>Sonuç:</h4>
+                            <p>Yazılımcıya bağımlılık azalır, operasyon hızlanır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 8 - Ana Vitrin Sitesi -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2 class="slide-title">Ana Vitrin Sitesi (Statik Yapı)</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Özellikler:</h3>
+                        <ul class="feature-list">
+                            <li>Önceden statik HTML'e dönüştürülmüş sayfalar</li>
+                            <li>Küresel CDN üzerinden servis</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Kazanımlar:</h3>
+                        <ul class="benefit-list">
+                            <li>✅ Sayfalar çok hızlı açılır</li>
+                            <li>✅ Veritabanına bağlı olmadığı için saldırılardan daha az etkilenir</li>
+                            <li>✅ Ana sunucu çökse bile vitrin site çalışmaya devam eder</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 9 - Arama Katmanı -->
+        <section class="slide" data-slide="9">
+            <div class="slide-content">
+                <h2 class="slide-title">Arama Katmanı (reservation.siteadi.com)</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Arama sonuçları ve müsaitlik:</h3>
+                        <ul class="feature-list">
+                            <li>Küçük statik veri dosyalarına dönüştürülür</li>
+                            <li>Ön yüz, veriyi reservation.siteadi.com üzerinden çeker</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Avantajlar:</h3>
+                        <ul class="benefit-list">
+                            <li>⚡ Çok hızlı arama deneyimi</li>
+                            <li>⚡ Ana veritabanına ekstra yük bindirmez</li>
+                            <li>⚡ Rezervasyon değiştiğinde dosyalar otomatik güncellenir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 10 - Müşteri Paneli -->
+        <section class="slide" data-slide="10">
+            <div class="slide-content">
+                <h2 class="slide-title">Müşteri Paneli (account.siteadi.com)</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Burada yürüyen süreçler:</h3>
+                        <ul class="feature-list">
+                            <li>Kullanıcı girişi / kayıt</li>
+                            <li>Rezervasyon adımları</li>
+                            <li>Ödeme işlemleri</li>
+                            <li>Hesap yönetimi</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Neden vitrinden ayrı?</h3>
+                        <ul class="feature-list">
+                            <li>Daha sıkı güvenlik kuralları</li>
+                            <li>Dinamik işlem gereksinimi</li>
+                            <li>Veriye API, önbellek ve veritabanı üzerinden erişim</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 11 - Ödeme Sistemi -->
+        <section class="slide" data-slide="11">
+            <div class="slide-content">
+                <h2 class="slide-title">Ödeme Sistemi: Kart Bilgisi Tutmayan Yapı</h2>
+                <div class="payment-flow">
+                    <div class="flow-step">
+                        <div class="step-number">1</div>
+                        <p>Kart bilgileri hiçbir zaman bu sisteme girmez</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <p>Her şey, yetkili ödeme sağlayıcının kendi güvenli ekranında yapılır</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <p>Ek güvenlik: 3D Secure vb. çok aşamalı doğrulama</p>
+                    </div>
+                </div>
+                <div class="content-card security-card">
+                    <h3>Sistemin tuttuğu:</h3>
+                    <ul class="feature-list">
+                        <li>Sadece ödeme sonucu</li>
+                        <li>Referans numarası</li>
+                    </ul>
+                    <div class="result-box">
+                        <strong>Sonuç:</strong> Güvenlik ve KVKK/PPCI riskleri ciddi oranda azalır.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 12 - E-posta ve SMS -->
+        <section class="slide" data-slide="12">
+            <div class="slide-content">
+                <h2 class="slide-title">E-posta ve SMS Altyapısı</h2>
+                <div class="content-grid three-columns">
+                    <div class="content-card">
+                        <div class="card-icon">📧</div>
+                        <h3>Kurumsal E-posta Kutuları</h3>
+                        <p>Bilgilendirme ve destek e-postaları için</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">📨</div>
+                        <h3>Uygulama Kaynaklı E-postalar</h3>
+                        <p>Rezervasyon onayları, bilgilendirmeler</p>
+                        <p class="highlight-text">Düşük maliyet, yüksek teslim oranı</p>
+                    </div>
+                    <div class="content-card">
+                        <div class="card-icon">📱</div>
+                        <h3>Kritik SMS Bildirimleri</h3>
+                        <p>Rezervasyon adımları, acil durumlar</p>
+                        <p class="highlight-text">Küresel SMS servisi ile hızlı teslimat</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 13 - Canlı Destek -->
+        <section class="slide" data-slide="13">
+            <div class="slide-content">
+                <h2 class="slide-title">Canlı Destek Sistemi</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Özellikler:</h3>
+                        <ul class="feature-list">
+                            <li>Tamamen bulut tabanlı</li>
+                            <li>Sunucuya yük bindirmez</li>
+                            <li>Çevrimdışı olunduğunda mesajları e-posta olarak iletir</li>
+                            <li>Güvenlik için sadece belirlenen domain üzerinde çalışır</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Fayda:</h3>
+                        <div class="benefit-box">
+                            <p>Müşteri, rezervasyon sırasında takıldığı noktada anında destek alır.</p>
+                            <p class="highlight-text">Dönüşüm oranlarını artırır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 14 - Bellek Tabanlı Hızlandırma -->
+        <section class="slide" data-slide="14">
+            <div class="slide-content">
+                <h2 class="slide-title">Bellek Tabanlı Hızlandırma & Görev Kuyruğu</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Ne yapar?</h3>
+                        <ul class="feature-list">
+                            <li>Sık kullanılan verileri bellekte tutar → Çok hızlı cevap süresi</li>
+                            <li>Arka plan görevleri (mail, log vb.) kullanıcıyı bekletmez</li>
+                            <li>Ani trafik yoğunluklarında sistemi dengede tutar</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Özellikle:</h3>
+                        <ul class="highlight-list">
+                            <li>Yüksek sezonda</li>
+                            <li>Kampanya dönemlerinde farkını gösterir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 15 - İzleme, Log ve Analitik -->
+        <section class="slide" data-slide="15">
+            <div class="slide-content">
+                <h2 class="slide-title">İzleme, Log ve Analitik</h2>
+                <div class="monitoring-grid">
+                    <div class="monitoring-item">
+                        <div class="monitoring-icon">🚨</div>
+                        <h3>Hata Bildirim Sistemi</h3>
+                        <p>Uygulama hatalarını anında bildirir</p>
+                    </div>
+                    <div class="monitoring-item">
+                        <div class="monitoring-icon">📊</div>
+                        <h3>Performans & Log İzleme Paneli</h3>
+                        <p>Sunucu durumu, kaynak kullanımı, loglar tek yerden</p>
+                    </div>
+                    <div class="monitoring-item">
+                        <div class="monitoring-icon">🔍</div>
+                        <h3>Gizlilik Dostu Analitik</h3>
+                        <p>Çerez kullanmadan ziyaretçi davranışı ölçümü</p>
+                    </div>
+                    <div class="monitoring-item">
+                        <div class="monitoring-icon">⏱️</div>
+                        <h3>Sürekli Uptime Kontrolü</h3>
+                        <p>Site çökerse yöneticilere hemen bildirim</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 16 - Güvenlik -->
+        <section class="slide" data-slide="16">
+            <div class="slide-content">
+                <h2 class="slide-title">Güvenlik ve Gizli Anahtar Yönetimi</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Kritik bilgiler:</h3>
+                        <p>Şifreli ve güvenli bir gizli anahtar yönetim hizmetinde tutulur.</p>
+                    </div>
+                    <div class="content-card">
+                        <h3>Ek güvenlik katmanları:</h3>
+                        <ul class="security-list">
+                            <li>🔒 Web uygulama güvenlik duvarı (WAF)</li>
+                            <li>🤖 Bot filtreleme</li>
+                            <li>🔐 SSL zorunluluğu (tüm trafik şifreli)</li>
+                            <li>⏳ Giriş hız limitleme</li>
+                            <li>🌐 IP kısıtlamaları (gerekirse)</li>
+                        </ul>
+                        <div class="result-box">
+                            <strong>Sonuç:</strong> Teknik, hukuki ve itibar risklerini minimize eden çok katmanlı güvenlik.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 17 - Giriş / Kayıt -->
+        <section class="slide" data-slide="17">
+            <div class="slide-content">
+                <h2 class="slide-title">Giriş / Kayıt ve Geleceğe Hazır Kimlik Doğrulama</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Başlangıç güvenlik modeli:</h3>
+                        <ul class="feature-list">
+                            <li>E-posta + şifre</li>
+                            <li>İsteğe bağlı iki aşamalı doğrulama (2FA)</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>İleride eklenebilecekler:</h3>
+                        <ul class="feature-list">
+                            <li>Google / Apple / Facebook gibi sosyal girişler</li>
+                            <li>Cihaz tabanlı kimlik doğrulama</li>
+                        </ul>
+                        <div class="result-box">
+                            <strong>Avantaj:</strong> Bugünkü ihtiyacı karşılayan, yarın büyümeye hazır kimlik altyapısı.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 18 - Sunucu Çökerse -->
+        <section class="slide" data-slide="18">
+            <div class="slide-content">
+                <h2 class="slide-title">Sunucu Çökerse Ne Olur?</h2>
+                <div class="content-grid">
+                    <div class="content-card working-card">
+                        <h3>Ana sunucu tamamen devre dışı kalsa bile:</h3>
+                        <h4>Çalışmaya devam edenler:</h4>
+                        <ul class="working-list">
+                            <li>✅ Statik vitrin sitesi</li>
+                            <li>✅ Arama sistemi</li>
+                            <li>✅ Medya dosyaları</li>
+                            <li>✅ Analitik ve canlı destek sistemi</li>
+                        </ul>
+                    </div>
+                    <div class="content-card stopped-card">
+                        <h4>Geçici olarak duranlar:</h4>
+                        <ul class="stopped-list">
+                            <li>⏸️ Müşteri paneli (account.siteadi.com)</li>
+                            <li>⏸️ Yönetim paneli</li>
+                        </ul>
+                        <div class="result-box">
+                            <strong>Bu mod:</strong> "Bak ama dokunma" modu. Marka imajı, tamamen kapalı bir siteye göre çok daha iyi korunur.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 19 - İşinize Doğrudan Katkıları -->
+        <section class="slide" data-slide="19">
+            <div class="slide-content">
+                <h2 class="slide-title">İşinize Doğrudan Katkıları</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💰</div>
+                        <h3>Gelir</h3>
+                        <p>Daha hızlı site = Daha yüksek rezervasyon tamamlama oranı</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🤝</div>
+                        <h3>Müşteri Güveni</h3>
+                        <p>Güvenli ödeme, kesintisiz vitrin, düzenli iletişim</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚙️</div>
+                        <h3>Operasyon</h3>
+                        <p>Panel üzerinden kolay yönetim, azalan teknik bağımlılık</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🛡️</div>
+                        <h3>Risk Yönetimi</h3>
+                        <p>Kart bilgisi tutulmuyor, çok katmanlı güvenlik ve izleme</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 20 - Son Söz -->
+        <section class="slide slide-final" data-slide="20">
+            <div class="slide-content">
+                <h2 class="slide-title">Son Söz ve Sonraki Adımlar</h2>
+                <div class="content-card final-card">
+                    <p class="final-intro">Bu altyapı:</p>
+                    <p>Sadece bugünkü ihtiyaçları değil, orta ve uzun vadeli büyüme hedeflerini de karşılayacak şekilde tasarlandı.</p>
+                </div>
+                <div class="content-card next-steps-card">
+                    <h3>Sonraki adımlar:</h3>
+                    <ul class="next-steps-list">
+                        <li>Marka renkleri ve logonuzla tasarım uyarlaması</li>
+                        <li>Alan adı yapısının planlanması (siteadi.com, reservation., account.)</li>
+                        <li>Canlıya geçiş planı ve zaman çizelgesi</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="navigation">
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="Önceki slayt">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <div class="slide-indicator">
+            <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+        </div>
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="Sonraki slayt">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

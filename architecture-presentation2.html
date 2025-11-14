@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Sistem Mimarisi - Görev Bazlı Görünüm">
+    <title>Sistem Mimarisi Sunumu - Görev Bazlı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Georgia:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --paper: #faf9f6;
+            --charcoal: #2c2c2c;
+            --ink-accent-1: #8b4513;
+            --ink-accent-2: #5a5a5a;
+            --border-light: #e0ddd8;
+        }
+
+        @keyframes inkFlow {
+            0%, 100% {
+                clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            }
+            50% {
+                clip-path: polygon(2% 1%, 98% 0%, 99% 99%, 1% 100%);
+            }
+        }
+
+        @keyframes inkBleed {
+            0%, 100% {
+                opacity: 0.08;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.12;
+                transform: scale(1.02);
+            }
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--paper);
+            color: var(--charcoal);
+            padding: 10px;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Better text selection */
+        ::selection {
+            background: var(--ink-accent-1);
+            color: var(--paper);
+        }
+
+        ::-moz-selection {
+            background: var(--ink-accent-1);
+            color: var(--paper);
+        }
+
+        .newspaper-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 2px solid var(--border-light);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Liquid Ink Bleed Background Elements */
+        .ink-bleed {
+            position: absolute;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+            animation: inkBleed 8s ease-in-out infinite;
+        }
+
+        .ink-bleed-1 {
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 400px;
+            background: var(--ink-accent-1);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+        }
+
+        .ink-bleed-2 {
+            top: 50%;
+            right: 8%;
+            width: 250px;
+            height: 350px;
+            background: var(--ink-accent-2);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            animation-delay: 2s;
+        }
+
+        .ink-bleed-3 {
+            bottom: 15%;
+            left: 15%;
+            width: 200px;
+            height: 300px;
+            background: var(--ink-accent-1);
+            clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+            animation-delay: 4s;
+        }
+
+        /* Animated Ink Flow Connectors */
+        .ink-flow {
+            position: absolute;
+            background: var(--ink-accent-2);
+            opacity: 0.15;
+            z-index: 1;
+            animation: inkFlow 6s ease-in-out infinite;
+        }
+
+        .flow-1 {
+            top: 200px;
+            left: 20%;
+            width: 2px;
+            height: 150px;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .flow-2 {
+            top: 600px;
+            right: 25%;
+            width: 2px;
+            height: 200px;
+            animation-delay: 1.5s;
+        }
+
+        .flow-3 {
+            bottom: 300px;
+            left: 50%;
+            width: 2px;
+            height: 180px;
+            animation-delay: 3s;
+        }
+
+        /* Header */
+        .newspaper-header {
+            border-bottom: 3px double var(--charcoal);
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background: var(--paper);
+        }
+
+        .newspaper-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--charcoal);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .newspaper-header .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            color: var(--ink-accent-2);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .newspaper-header .date-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75em;
+            color: var(--ink-accent-2);
+            margin-top: 15px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 10px;
+        }
+
+        /* Multi-Column Grid Layout */
+        .newspaper-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Section Headlines */
+        .section-headline {
+            grid-column: 1 / -1;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--charcoal);
+            border-bottom: 2px solid var(--charcoal);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 0.9em;
+            color: var(--ink-accent-1);
+            opacity: 0.8;
+        }
+
+        .section-headline:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Article Cards (Components) */
+        .article-card {
+            background: var(--paper);
+            border: 1px solid var(--border-light);
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .article-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        @media (hover: none) {
+            .article-card:active {
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                transform: translateY(0);
+            }
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--ink-accent-1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .article-card:hover::before {
+            opacity: 1;
+        }
+
+        .article-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 12px;
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .article-icon {
+            font-size: 1.2em;
+            color: var(--ink-accent-1);
+            opacity: 0.9;
+            flex-shrink: 0;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .article-card:hover .article-icon {
+            transform: scale(1.1);
+            color: var(--ink-accent-1);
+            opacity: 1;
+        }
+
+        .article-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7em;
+            color: var(--ink-accent-2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted var(--border-light);
+            padding-bottom: 8px;
+        }
+
+        .article-body {
+            font-family: 'Georgia', serif;
+            font-size: 0.95em;
+            color: var(--charcoal);
+            line-height: 1.7;
+        }
+
+        .article-body small {
+            display: block;
+            font-size: 0.85em;
+            line-height: 1.6;
+            margin-top: 10px;
+            color: var(--ink-accent-2);
+        }
+
+        .article-body small::before {
+            content: '→ ';
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--ink-accent-1);
+        }
+
+        /* Grid Column Spans */
+        .col-span-3 { grid-column: span 3; }
+        .col-span-4 { grid-column: span 4; }
+        .col-span-6 { grid-column: span 6; }
+        .col-span-12 { grid-column: span 12; }
+
+        /* Special Layouts */
+        .feature-article {
+            grid-column: span 6;
+            border: 2px solid var(--charcoal);
+            padding: 30px;
+        }
+
+        .sidebar-article {
+            grid-column: span 3;
+            background: rgba(0,0,0,0.02);
+        }
+
+        /* Legend Section */
+        .legend-section {
+            grid-column: 1 / -1;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 3px double var(--charcoal);
+        }
+
+        .legend-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Georgia', serif;
+            font-size: 0.9em;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--charcoal);
+            background: var(--charcoal);
+        }
+
+        .legend-color.accent-1 { background: var(--ink-accent-1); }
+        .legend-color.accent-2 { background: var(--ink-accent-2); }
+
+        /* Responsive - Tablet Portrait (641px - 768px) */
+        @media (max-width: 768px) and (min-width: 641px) {
+            body {
+                padding: 12px;
+            }
+
+            .newspaper-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+                padding: 25px;
+            }
+
+            .col-span-3 { grid-column: span 2; }
+            .col-span-4 { grid-column: span 4; }
+            .col-span-6 { grid-column: span 4; }
+            .feature-article { grid-column: span 4; }
+            .sidebar-article { grid-column: span 2; }
+        }
+
+        /* Responsive - Tablet Landscape (769px - 1024px) */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            body {
+                padding: 15px;
+            }
+
+            .newspaper-container {
+                border-width: 1px;
+            }
+
+            .newspaper-header {
+                padding: 25px 30px;
+            }
+
+            .newspaper-header h1 {
+                font-size: 2.8em;
+                letter-spacing: 1px;
+            }
+
+            .newspaper-header .subtitle {
+                font-size: 0.85em;
+            }
+
+            .newspaper-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 15px;
+                padding: 30px;
+            }
+
+            .section-headline {
+                font-size: 1.8em;
+                margin-top: 25px;
+                margin-bottom: 15px;
+            }
+
+            .article-card {
+                padding: 20px;
+            }
+
+            .article-headline {
+                font-size: 1.2em;
+            }
+
+            .article-body {
+                font-size: 0.9em;
+            }
+
+            .col-span-3 { grid-column: span 3; }
+            .col-span-4 { grid-column: span 6; }
+            .col-span-6 { grid-column: span 6; }
+            .feature-article { grid-column: span 6; }
+            .sidebar-article { grid-column: span 3; }
+
+            .ink-bleed-1 {
+                width: 200px;
+                height: 250px;
+            }
+
+            .ink-bleed-2 {
+                width: 150px;
+                height: 200px;
+            }
+
+            .ink-bleed-3 {
+                width: 120px;
+                height: 180px;
+            }
+
+            .legend-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Responsive - Mobil (320px - 640px) */
+        @media (max-width: 640px) {
+            body {
+                padding: 5px;
+            }
+
+            .newspaper-container {
+                border-width: 1px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            }
+
+            /* Hide decorative elements on mobile */
+            .ink-bleed,
+            .ink-flow {
+                display: none;
+            }
+
+            .newspaper-header {
+                padding: 20px 15px;
+                border-bottom-width: 2px;
+            }
+
+            .newspaper-header h1 {
+                font-size: 1.8em;
+                letter-spacing: 0.5px;
+                margin-bottom: 8px;
+                line-height: 1.2;
+            }
+
+            .newspaper-header .subtitle {
+                font-size: 0.7em;
+                letter-spacing: 2px;
+            }
+
+            .newspaper-header .date-line {
+                font-size: 0.65em;
+                margin-top: 10px;
+                padding-top: 8px;
+            }
+
+            .newspaper-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .section-headline {
+                font-size: 1.4em;
+                margin-top: 20px;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
+                letter-spacing: 0.5px;
+            }
+
+            .section-headline:first-of-type {
+                margin-top: 0;
+            }
+
+            .article-card {
+                padding: 18px;
+                border-width: 1px;
+            }
+
+            .article-card:hover {
+                transform: none;
+            }
+
+            .article-headline {
+                font-size: 1.1em;
+                margin-bottom: 10px;
+                line-height: 1.3;
+                gap: 10px;
+            }
+
+            .article-icon {
+                font-size: 1em;
+            }
+
+            .section-headline {
+                gap: 10px;
+            }
+
+            .section-icon {
+                font-size: 0.8em;
+            }
+
+            .article-meta {
+                font-size: 0.65em;
+                margin-bottom: 12px;
+                padding-bottom: 6px;
+                letter-spacing: 0.5px;
+            }
+
+            .article-body {
+                font-size: 0.9em;
+                line-height: 1.6;
+            }
+
+            .article-body small {
+                font-size: 0.8em;
+                margin-top: 8px;
+                line-height: 1.5;
+            }
+
+            /* All columns span full width on mobile */
+            .col-span-3,
+            .col-span-4,
+            .col-span-6,
+            .col-span-12,
+            .feature-article,
+            .sidebar-article {
+                grid-column: span 1;
+            }
+
+            .feature-article {
+                border-width: 1px;
+                padding: 18px;
+            }
+
+            .sidebar-article {
+                background: var(--paper);
+            }
+
+            .legend-section {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top-width: 2px;
+            }
+
+            .legend-title {
+                font-size: 1.2em;
+                margin-bottom: 15px;
+            }
+
+            .legend-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .legend-item {
+                font-size: 0.85em;
+            }
+
+            .legend-color {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        /* Responsive - Small Mobile (max 480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+
+            .newspaper-container {
+                border: none;
+                box-shadow: none;
+            }
+
+            .newspaper-header {
+                padding: 15px 12px;
+            }
+
+            .newspaper-header h1 {
+                font-size: 1.5em;
+            }
+
+            .newspaper-header .subtitle {
+                font-size: 0.65em;
+            }
+
+            .newspaper-grid {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .section-headline {
+                font-size: 1.2em;
+            }
+
+            .article-card {
+                padding: 15px;
+            }
+
+            .article-headline {
+                font-size: 1em;
+            }
+
+            .article-body {
+                font-size: 0.85em;
+            }
+
+            .article-body small {
+                font-size: 0.75em;
+            }
+        }
+
+        /* Responsive - Large Desktop (1025px+) */
+        @media (min-width: 1025px) {
+            .newspaper-grid {
+                grid-template-columns: repeat(12, 1fr);
+            }
+        }
+
+        /* Landscape Orientation Optimizations */
+        @media (orientation: landscape) and (max-width: 1024px) {
+            .newspaper-header {
+                padding: 20px 30px;
+            }
+
+            .newspaper-header h1 {
+                font-size: 2.2em;
+            }
+
+            .newspaper-grid {
+                gap: 18px;
+            }
+
+            .section-headline {
+                font-size: 1.6em;
+            }
+        }
+
+        /* High DPI Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .article-card {
+                border-width: 0.5px;
+            }
+
+            .newspaper-container {
+                border-width: 1px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .ink-bleed, .ink-flow {
+                display: none;
+            }
+            .newspaper-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="newspaper-container">
+        <!-- Liquid Ink Bleed Backgrounds -->
+        <div class="ink-bleed ink-bleed-1"></div>
+        <div class="ink-bleed ink-bleed-2"></div>
+        <div class="ink-bleed ink-bleed-3"></div>
+
+        <!-- Animated Ink Flow Connectors -->
+        <div class="ink-flow flow-1"></div>
+        <div class="ink-flow flow-2"></div>
+        <div class="ink-flow flow-3"></div>
+
+        <!-- Header -->
+        <div class="newspaper-header">
+            <h1>Sistem Mimarisi</h1>
+            <div class="subtitle">Görev Bazlı Görünüm</div>
+            <div class="date-line">Mimari Dokümantasyon • Teknik Spekifikasyon</div>
+        </div>
+
+        <!-- Multi-Column Grid -->
+        <div class="newspaper-grid">
+            <!-- Sunum Katmanı Section -->
+            <div class="section-headline">
+                <i class="fas fa-desktop section-icon"></i>
+                Sunum Katmanı
+            </div>
+            
+            <div class="article-card col-span-12">
+                <div class="article-meta">Kullanıcı Giriş Noktası</div>
+                <div class="article-headline">
+                    <i class="fas fa-user article-icon"></i>
+                    Ziyaretçi
+                </div>
+                <div class="article-body">
+                    Sistemin birincil kullanıcı arayüzüne erişim noktası.
+                </div>
+            </div>
+
+            <div class="article-card feature-article">
+                <div class="article-meta">Güvenlik & Dağıtım</div>
+                <div class="article-headline">
+                    <i class="fas fa-shield-halved article-icon"></i>
+                    Güvenlik ve İçerik Dağıtım Katmanı
+                </div>
+                <div class="article-body">
+                    <small>DNS Çözümleme</small>
+                    <small>İçerik Dağıtım Ağı (CDN)</small>
+                    <small>Web Uygulama Güvenlik Duvarı (WAF)</small>
+                    <small>Bot Doğrulama ve DDoS Koruması</small>
+                    <small>Rate Limiting</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-3 sidebar-article">
+                <div class="article-meta">Statik Üretim</div>
+                <div class="article-headline">
+                    <i class="fas fa-file-code article-icon"></i>
+                    (A) Statik Site Üretimi
+                </div>
+                <div class="article-body">
+                    <small>Build zamanında HTML oluşturma</small>
+                    <small>Edge cache ile hızlı dağıtım</small>
+                    <small>Çok dilli routing desteği</small>
+                    <small>Otomatik build ve deploy</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-3 sidebar-article">
+                <div class="article-meta">Dinamik Render</div>
+                <div class="article-headline">
+                    <i class="fas fa-server article-icon"></i>
+                    (B) Sunucu Tarafı Render
+                </div>
+                <div class="article-body">
+                    <small>Dinamik içerik üretimi</small>
+                    <small>Kullanıcı bazlı içerik</small>
+                    <small>Gerçek zamanlı veri işleme</small>
+                    <small>Edge computing desteği</small>
+                </div>
+            </div>
+
+            <!-- Uygulama Katmanı Section -->
+            <div class="section-headline">
+                <i class="fas fa-layer-group section-icon"></i>
+                Uygulama Katmanı
+            </div>
+
+            <div class="article-card col-span-6">
+                <div class="article-meta">Yük Dengeleme</div>
+                <div class="article-headline">
+                    <i class="fas fa-balance-scale article-icon"></i>
+                    Yük Dengeleme ve Ters Proxy
+                </div>
+                <div class="article-body">
+                    <small>İstekleri sunuculara dağıtma</small>
+                    <small>Yüksek erişilebilirlik</small>
+                    <small>SSL terminasyonu</small>
+                    <small>Trafik yönetimi</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-3">
+                <div class="article-meta">API Sunucusu #1</div>
+                <div class="article-headline">
+                    <i class="fas fa-code article-icon"></i>
+                    Web Uygulaması ve REST API #1
+                </div>
+                <div class="article-body">
+                    <small>Müşteri arayüzü ve API</small>
+                    <small>Admin paneli</small>
+                    <small>İş mantığı işleme</small>
+                    <small>Kimlik doğrulama ve yetkilendirme</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-3">
+                <div class="article-meta">API Sunucusu #2</div>
+                <div class="article-headline">
+                    <i class="fas fa-code article-icon"></i>
+                    Web Uygulaması ve REST API #2
+                </div>
+                <div class="article-body">
+                    <small>Müşteri arayüzü ve API</small>
+                    <small>Admin paneli</small>
+                    <small>İş mantığı işleme</small>
+                    <small>Kimlik doğrulama ve yetkilendirme</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-6">
+                <div class="article-meta">Arka Plan İşleme</div>
+                <div class="article-headline">
+                    <i class="fas fa-tasks article-icon"></i>
+                    Arka Plan İş Kuyruğu Yönetimi
+                </div>
+                <div class="article-body">
+                    <small>Asenkron görev işleme</small>
+                    <small>OTP gönderimi</small>
+                    <small>E-posta gönderimi</small>
+                    <small>PDF oluşturma</small>
+                    <small>Ödeme callback işlemleri</small>
+                </div>
+            </div>
+
+            <!-- Veri Katmanı Section -->
+            <div class="section-headline">
+                <i class="fas fa-database section-icon"></i>
+                Veri Katmanı
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Bellek Depolama</div>
+                <div class="article-headline">
+                    <i class="fas fa-bolt article-icon"></i>
+                    Bellek İçi Veri Depolama
+                </div>
+                <div class="article-body">
+                    <small>Önbellek yönetimi</small>
+                    <small>Kuyruk sistemi</small>
+                    <small>Oturum yönetimi</small>
+                    <small>Geçici veri saklama</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Veritabanı</div>
+                <div class="article-headline">
+                    <i class="fas fa-database article-icon"></i>
+                    İlişkisel Veritabanı Yönetim Sistemi
+                </div>
+                <div class="article-body">
+                    <small>Yönetilen veritabanı servisi (EU)</small>
+                    <small>Rezervasyon verileri</small>
+                    <small>Envanter yönetimi</small>
+                    <small>Ödeme kayıtları</small>
+                    <small>Fatura ve muhasebe verileri</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">İçerik Yönetimi</div>
+                <div class="article-headline">
+                    <i class="fas fa-edit article-icon"></i>
+                    İçerik Yönetim Sistemi
+                </div>
+                <div class="article-body">
+                    <small>Headless CMS</small>
+                    <small>Çok dilli içerik yönetimi</small>
+                    <small>Medya yönetimi</small>
+                    <small>İçerik API'leri</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-6">
+                <div class="article-meta">Dosya Depolama</div>
+                <div class="article-headline">
+                    <i class="fas fa-cloud-arrow-up article-icon"></i>
+                    Nesne Depolama Servisi
+                </div>
+                <div class="article-body">
+                    <small>Medya dosyaları</small>
+                    <small>Sözleşme PDF'leri</small>
+                    <small>Fatura PDF'leri</small>
+                    <small>Yüksek erişilebilirlik</small>
+                    <small>Ölçeklenebilir depolama</small>
+                </div>
+            </div>
+
+            <!-- Harici Servisler Section -->
+            <div class="section-headline">
+                <i class="fas fa-plug section-icon"></i>
+                Harici Servisler
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Ödeme Altyapısı</div>
+                <div class="article-headline">
+                    <i class="fas fa-credit-card article-icon"></i>
+                    Ödeme İşlemcisi
+                </div>
+                <div class="article-body">
+                    <small>Kredi kartı işlemleri</small>
+                    <small>3D Secure doğrulama</small>
+                    <small>Güvenli ödeme altyapısı</small>
+                    <small>Ödeme geri bildirimleri</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">İletişim Servisi</div>
+                <div class="article-headline">
+                    <i class="fas fa-envelope article-icon"></i>
+                    E-posta Gönderim Servisi
+                </div>
+                <div class="article-body">
+                    <small>İşlem e-postaları</small>
+                    <small>Bildirim e-postaları</small>
+                    <small>Toplu e-posta gönderimi</small>
+                    <small>Yüksek teslimat oranı</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Mesajlaşma</div>
+                <div class="article-headline">
+                    <i class="fas fa-comment-sms article-icon"></i>
+                    Kısa Mesaj Servisi
+                </div>
+                <div class="article-body">
+                    <small>OTP gönderimi</small>
+                    <small>Bildirim mesajları</small>
+                    <small>Operasyonel mesajlar</small>
+                    <small>Yerel ve uluslararası destek</small>
+                </div>
+            </div>
+
+            <!-- Operasyon & İzleme Section -->
+            <div class="section-headline">
+                <i class="fas fa-chart-line section-icon"></i>
+                Operasyon & İzleme
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">İzleme & Analiz</div>
+                <div class="article-headline">
+                    <i class="fas fa-chart-bar article-icon"></i>
+                    Sistem İzleme ve Analiz
+                </div>
+                <div class="article-body">
+                    <small>Hata izleme ve raporlama</small>
+                    <small>Performans metrikleri</small>
+                    <small>Log toplama ve analiz</small>
+                    <small>Uptime izleme</small>
+                    <small>Dağıtılmış izleme (tracing)</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Otomasyon</div>
+                <div class="article-headline">
+                    <i class="fas fa-rocket article-icon"></i>
+                    Sürekli Entegrasyon ve Dağıtım
+                </div>
+                <div class="article-body">
+                    <small>Otomatik test ve build</small>
+                    <small>Otomatik deploy</small>
+                    <small>Gizli anahtar yönetimi</small>
+                    <small>Versiyon kontrol entegrasyonu</small>
+                    <small>Pipeline otomasyonu</small>
+                </div>
+            </div>
+
+            <div class="article-card col-span-4">
+                <div class="article-meta">Güvenlik & Yedekleme</div>
+                <div class="article-headline">
+                    <i class="fas fa-floppy-disk article-icon"></i>
+                    Yedekleme ve Kurtarma
+                </div>
+                <div class="article-body">
+                    <small>Veritabanı günlük yedekleri</small>
+                    <small>Dosya depolama yedekleri</small>
+                    <small>Dış kopya saklama</small>
+                    <small>Otomatik yedekleme</small>
+                    <small>Hızlı geri yükleme</small>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend-section">
+                <div class="legend-title">Katman Göstergesi</div>
+                <div class="legend-grid">
+                    <div class="legend-item">
+                        <div class="legend-color"></div>
+                        <span>Kullanıcı Katmanı</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-1"></div>
+                        <span>Güvenlik & İçerik Dağıtım</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-2"></div>
+                        <span>Sunum Katmanı</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color"></div>
+                        <span>Yük Dengeleme</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color"></div>
+                        <span>Uygulama Sunucusu</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-1"></div>
+                        <span>Arka Plan İş Yönetimi</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-2"></div>
+                        <span>Bellek İçi Depolama</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color"></div>
+                        <span>Veritabanı</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-1"></div>
+                        <span>İçerik Yönetimi</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-2"></div>
+                        <span>Dosya Depolama</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color"></div>
+                        <span>Harici Servisler</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color accent-1"></div>
+                        <span>Operasyon & İzleme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İş Süreçleri ve Operasyonel Yapı - MANQUEE CRUISES</title>
+    <link rel="stylesheet" href="is-surecleri-styles.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slayt 1 - Kapak -->
+        <section class="slide slide-cover" data-slide="1">
+            <div class="slide-content">
+                <div class="cover-content">
+                    <h1 class="cover-title">İş Süreçleri ve Operasyonel Yapı</h1>
+                    <h2 class="cover-subtitle">Rezervasyon Sisteminin İşleyişi ve Operasyonel Süreçler</h2>
+                    <div class="cover-footer">
+                        <div class="cover-info">
+                            <p><strong>Firma Adı:</strong> MANQUEE CRUISES</p>
+                            <p><strong>Tarih:</strong> <span id="current-date"></span></p>
+                            <p><strong>Sunumu Hazırlayan:</strong> Operasyon Ekibi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 2 - Büyük Resim: Sistem Modülleri -->
+        <section class="slide" data-slide="2">
+            <div class="slide-content">
+                <h2 class="slide-title">Büyük Resim: Sistem Modülleri</h2>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <div class="module-icon">🌐</div>
+                        <h3>Kullanıcı Arayüzü (Front)</h3>
+                        <ul class="module-list">
+                            <li>Web sitesi (multi-dil, multi-currency)</li>
+                            <li>Arama & filtreleme</li>
+                            <li>Tekne detay & rezervasyon adımları</li>
+                            <li>Müşteri paneli</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">📅</div>
+                        <h3>Rezervasyon & Müsaitlik Motoru</h3>
+                        <ul class="module-list">
+                            <li>Tekne envanteri</li>
+                            <li>Takvim / slot yönetimi</li>
+                            <li>Çakışma kontrolü</li>
+                            <li>Koşullar & sınırlamalar</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">💰</div>
+                        <h3>Fiyatlandırma & Ödeme Sistemi</h3>
+                        <ul class="module-list">
+                            <li>Dinamik fiyatlandırma kuralları</li>
+                            <li>Kampanya / kupon / müşteri özel fiyat</li>
+                            <li>Vergi, KDV, komisyon ayrıştırma</li>
+                            <li>Ödeme altyapısı</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="module-icon">⚙️</div>
+                        <h3>Operasyon Paneli (Admin + Roller)</h3>
+                        <ul class="module-list">
+                            <li>İçerik & filo yönetimi</li>
+                            <li>Rezervasyon takibi, onay/red</li>
+                            <li>Fiyat ve kampanya yönetimi</li>
+                            <li>Çoklu dil ve para birimi</li>
+                            <li>Müşteri destek & KVKK</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 3 - Dil Seçimi & Para Birimi -->
+        <section class="slide" data-slide="3">
+            <div class="slide-content">
+                <h2 class="slide-title">Dil Seçimi & Para Birimi</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Kullanıcı Tarafı</h3>
+                        <div class="feature-section">
+                            <h4>Dil Seçimi:</h4>
+                            <ul class="feature-list">
+                                <li>Header'da dil seçici (bayrak + kısa kod: TR, EN, DE, RU vs.)</li>
+                                <li>Seçilen dil cookie + kullanıcı profilinde saklanır</li>
+                            </ul>
+                        </div>
+                        <div class="feature-section">
+                            <h4>Para Birimi:</h4>
+                            <ul class="feature-list">
+                                <li>EUR / USD / TRY gibi seçenekler</li>
+                                <li>Sistem ana para birimini (örn. EUR) kullanır</li>
+                                <li>Diğerlerini kur çevrimi ile gösterir</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <h3>Operasyon Panelinde Operasyon Ne Yapar?</h3>
+                        <ul class="feature-list">
+                            <li><strong>Hangi diller aktif:</strong> TR zorunlu, diğerleri aç/kapa</li>
+                            <li><strong>Para birimleri:</strong> Hangi para birimleri görünsün, hangi kur kaynağı kullanılsın (manuel / API)</li>
+                            <li><strong>Alan bazlı metinler:</strong> Tekne adları, açıklamalar, hizmet açıklamaları, sözleşme metinleri</li>
+                            <li><strong>Otomatik çeviri:</strong> Entegresiyle taslak üretir, sonra düzeltir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 4 - Müşteri Paneli Tasarımı -->
+        <section class="slide" data-slide="4">
+            <div class="slide-content">
+                <h2 class="slide-title">Müşteri Paneli Tasarımı</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Müşterinin Görebileceği Ana Bölümler</h3>
+                        <ul class="feature-list">
+                            <li><strong>Kayıt Ol / Giriş Yap:</strong> Email aktivasyonu, isteğe bağlı SMS doğrulama</li>
+                            <li><strong>Rezervasyonlarım:</strong> Durum takibi, tarihler, tekne, lokasyon</li>
+                            <li><strong>Ödemeler & Faturalar:</strong> Toplam bedel, ayrıştırılmış kalemler, fatura indir</li>
+                            <li><strong>Duyurular & Bildirimler:</strong> Hava durumu uyarıları, check-in talimatı</li>
+                            <li><strong>Profil & Belgeler:</strong> Kimlik, pasaport, ehliyet, kaptanlık belgesi</li>
+                            <li><strong>Destek / Yardım:</strong> SSS, canlı chat, ticket sistemi</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Operasyon Ne Yapar?</h3>
+                        <ul class="feature-list">
+                            <li>Her rezervasyonun durumunu değiştirir (manuel override)</li>
+                            <li>Gerekirse rezervasyona not ekler (müşteri görsün / görmesin flag'i)</li>
+                            <li>Müşteriye özel iptal koşulları tanımlar</li>
+                            <li>Destek taleplerini görüp yanıtlar</li>
+                            <li>KVKK, iade politikası vb. metinlerin güncel versiyonlarını yönetir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 5 - Arama & Keşif Akışı -->
+        <section class="slide" data-slide="5">
+            <div class="slide-content">
+                <h2 class="slide-title">Arama & Keşif Akışı</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Arama Alanı</h3>
+                        <ul class="feature-list">
+                            <li><strong>Lokasyon:</strong> Şehir, marina, ülke</li>
+                            <li><strong>Check-in / Check-out:</strong> Günlük/haftalık; ileride saatlik</li>
+                            <li><strong>Misafir sayısı:</strong> Minimum kapasite filtresi</li>
+                            <li><strong>"Keşfe Başla" butonu:</strong> Yat ile gidilebilen popüler rotalar</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Keşfe Başla İçeriğini Kim Yönetir?</h3>
+                        <div class="result-box">
+                            <p><strong>Operasyon veya Editör:</strong></p>
+                            <ul class="feature-list">
+                                <li>Rota metinleri, görseller, önerilen tekneler</li>
+                                <li>Rotalara özel "önerilen süre" (3 gün, 7 gün)</li>
+                                <li>Rotalara özel uyarılar (pasaport / vize gereksinimi vb.)</li>
+                            </ul>
+                        </div>
+                        <div class="example-box">
+                            <strong>Örnek Rotalar:</strong>
+                            <p>Göcek Koyları, Yunan Adaları, Hırvatistan Kıyıları</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 6 - Gelişmiş Filtreleme Sistemi -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <h2 class="slide-title">Gelişmiş Filtreleme Sistemi</h2>
+                <div class="filters-grid">
+                    <div class="filter-type-card">
+                        <h3>Range (Aralık)</h3>
+                        <ul class="filter-list">
+                            <li>Fiyat aralığı (min–max)</li>
+                            <li>Tekne boyu (metre)</li>
+                            <li>Misafir kapasitesi</li>
+                            <li>Kabin sayısı</li>
+                            <li>Yapım yılı / refit yılı</li>
+                        </ul>
+                    </div>
+                    <div class="filter-type-card">
+                        <h3>On/Off (Toggle)</h3>
+                        <ul class="filter-list">
+                            <li>Özel tekne mi?</li>
+                            <li>Mürettebat dahil mi?</li>
+                            <li>Sigorta dahil mi?</li>
+                            <li>Ücretsiz iptal var mı?</li>
+                        </ul>
+                    </div>
+                    <div class="filter-type-card">
+                        <h3>Select Box</h3>
+                        <ul class="filter-list">
+                            <li>Tekne türü: Yat, Gulet, Katamaran</li>
+                            <li>Kiralama tipi: Günlük, Haftalık</li>
+                            <li>Kalkış limanı / Marina</li>
+                        </ul>
+                    </div>
+                    <div class="filter-type-card">
+                        <h3>Checkbox / Çoklu Seçim</h3>
+                        <ul class="filter-list">
+                            <li>Özellikler: Klima, Wi-Fi, Su sporları</li>
+                            <li>Kullanım Tipi: Aile, Balayı, Kurumsal</li>
+                            <li>Temalar: Lüks, Ekonomik, Parti</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 7 - Filtreleme Yönetimi -->
+        <section class="slide" data-slide="7">
+            <div class="slide-content">
+                <h2 class="slide-title">Operasyon / Admin Panelinden Filtre Yönetimi</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Özellik Seti Tanımlama</h3>
+                        <ul class="feature-list">
+                            <li>Yeni özellik ekleme: "Balayı paketi uygun", "Çocuk dostu", "Evcil hayvan uygun"</li>
+                            <li>Her özelliğe tip atama (range/toggle/select/checkbox)</li>
+                            <li>Hangi tekne türlerine uygulanabilir?</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Filtre Görünürlüğü & Öncelik</h3>
+                        <ul class="feature-list">
+                            <li>Bazı filtreler sadece belirli lokasyonlarda gözüksün</li>
+                            <li>En çok kullanılan filtreleri ilk satırda göster</li>
+                            <li>Koşullar ve sınırlamalar: Örneğin "Evcil hayvan uygun" açılmışsa, otomatik ek şart metni ekle</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 8 - Rezervasyon Motoru, Müsaitlik & Çakışma -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <h2 class="slide-title">Rezervasyon Motoru, Müsaitlik & Çakışma</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Temel Kavramlar</h3>
+                        <ul class="feature-list">
+                            <li><strong>Varlık (Asset):</strong> Teknenin kendisi</li>
+                            <li><strong>Slot / Periyot:</strong> Günlük, haftalık, ileride saatlik bloklar</li>
+                            <li><strong>Rezervasyon Durumları:</strong></li>
+                            <li class="sub-item">Search → Uygunluk sorgu</li>
+                            <li class="sub-item">Hold (opsiyon, geçici blok)</li>
+                            <li class="sub-item">Pending Payment</li>
+                            <li class="sub-item">Confirmed</li>
+                            <li class="sub-item">Cancelled / No-show</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Çakışma ve Müsaitlik</h3>
+                        <ul class="feature-list">
+                            <li>Tekne bazında takvim; her rezervasyon "start_date, end_date" ile tutulur</li>
+                            <li>Arama sırasında çakışan confirmed / payment-pending rezervasyon kontrolü</li>
+                            <li><strong>Opsiyon Süresi:</strong> 15–30 dakikalık "hold" konulabilir</li>
+                        </ul>
+                        <div class="result-box">
+                            <strong>Operasyon Ne Yapar?</strong>
+                            <ul class="feature-list">
+                                <li>Gerektiğinde takvime manuel blok koyar</li>
+                                <li>Rezervasyon tarihlerini manuel değiştirebilir</li>
+                                <li>Çakışma durumlarında alternatif tekne önerir</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 9 - Dinamik Fiyatlandırma Alanı -->
+        <section class="slide" data-slide="9">
+            <div class="slide-content">
+                <h2 class="slide-title">Dinamik Fiyatlandırma Alanı</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Kullanıcı Ön Yüzünde</h3>
+                        <div class="pricing-breakdown">
+                            <div class="price-item">
+                                <span>Tekne (7 gece):</span>
+                                <span class="price-value">7.000 €</span>
+                            </div>
+                            <div class="price-item">
+                                <span>Mürettebat:</span>
+                                <span class="price-value">1.000 €</span>
+                            </div>
+                            <div class="price-item warning">
+                                <span>Yakıt dahil değil</span>
+                            </div>
+                            <div class="price-item">
+                                <span>KDV (%18):</span>
+                                <span class="price-value">1.440 €</span>
+                            </div>
+                            <div class="price-item discount">
+                                <span>Kupon:</span>
+                                <span class="price-value">-500 €</span>
+                            </div>
+                            <div class="price-item total">
+                                <span>Toplam Ödenecek:</span>
+                                <span class="price-value">8.940 €</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-card">
+                        <h3>Kurallar (Operasyon Paneli)</h3>
+                        <ul class="feature-list">
+                            <li><strong>Sezonluk Fiyatlar:</strong> Low / Mid / High Season</li>
+                            <li><strong>Minimum Kiralama Süresi:</strong> High season'da min 7 gece</li>
+                            <li><strong>Dinamik Özel Kurallar:</strong></li>
+                            <li class="sub-item">Erken rezervasyon indirimi (60+ gün kala)</li>
+                            <li class="sub-item">Son dakika indirimi (3 gün kala)</li>
+                            <li class="sub-item">Dolu tekneye fiyat artırımı (yield management)</li>
+                            <li><strong>Ekstra Hizmetler:</strong> Transfer, özel şef, su sporu ekipman</li>
+                            <li><strong>Müşteriye Özel İndirimler & Kuponlar</strong></li>
+                            <li><strong>KDV, Vergi, Komisyon:</strong> Ülkeye / tekneye göre değişebilir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 10 - Koşullar & Sınırlamalar -->
+        <section class="slide" data-slide="10">
+            <div class="slide-content">
+                <h2 class="slide-title">Koşullar & Sınırlamalar (Her Alanda Kurallar)</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Tekne Bazında</h3>
+                        <ul class="feature-list">
+                            <li>Min / Max konaklama süresi</li>
+                            <li>Max misafir sayısı</li>
+                            <li>Evcil hayvan, sigara, çocuk için izin/yasak</li>
+                            <li>Başlangıç günü kısıtı (sadece Cumartesi çıkış gibi)</li>
+                            <li>Depozito zorunluluğu</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Rezervasyon Bazında</h3>
+                        <ul class="feature-list">
+                            <li>İptal politikası seçimi (esnek, orta, katı; ya da özel)</li>
+                            <li><strong>Ödeme planı:</strong></li>
+                            <li class="sub-item">Rezervasyonda %30, kalan %70 X gün önce</li>
+                            <li class="sub-item">Tam ödeme peşin al – daha düşük fiyat sun</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Müşteri / Ülke Bazında</h3>
+                        <ul class="feature-list">
+                            <li>Belirli ülke vatandaşları için ek evrak zorunluluğu</li>
+                            <li>Segment bazlı sınırlamalar (18 yaş altı, bekarlara yasak)</li>
+                        </ul>
+                        <div class="result-box">
+                            <strong>Operasyon Ne Yapar?</strong>
+                            <p>Bu kuralları panelden oluşturur, tekneye / tarihe / ülkeye bağlar. Kural çakışmalarını kontrol eder.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 11 - Ödeme Sistemi & Operasyon Akışı -->
+        <section class="slide" data-slide="11">
+            <div class="slide-content">
+                <h2 class="slide-title">Ödeme Sistemi & Operasyon Akışı</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Kullanıcı Tarafı</h3>
+                        <ul class="feature-list">
+                            <li><strong>Ödeme seçenekleri:</strong></li>
+                            <li class="sub-item">Sadece ön ödeme</li>
+                            <li class="sub-item">Tam ödeme</li>
+                            <li class="sub-item">Kartla ödeme, 3D Secure, taksit</li>
+                            <li><strong>Ödeme sonrası:</strong></li>
+                            <li class="sub-item">Mail + SMS onayı</li>
+                            <li class="sub-item">Müşteri panelinde rezervasyon durumu güncellenir</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Operasyonun Görevleri</h3>
+                        <ul class="feature-list">
+                            <li>Başarısız ödemeleri listeler, müşteriyi bilgilendirir</li>
+                            <li>İade / kısmi iade işlemlerini panelden tetikler</li>
+                            <li><strong>Muhasebe rolü:</strong></li>
+                            <li class="sub-item">Gelir raporları</li>
+                            <li class="sub-item">Vergi raporları</li>
+                            <li class="sub-item">Tekne sahibi payı vs. raporlar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 12 - Operasyon Paneli: Roller ve Net Görevler -->
+        <section class="slide" data-slide="12">
+            <div class="slide-content">
+                <h2 class="slide-title">Operasyon Paneli: Roller ve Net Görevler</h2>
+                <div class="roles-grid">
+                    <div class="role-card">
+                        <div class="role-icon">👑</div>
+                        <h3>Admin</h3>
+                        <ul class="role-list">
+                            <li>Tüm sistem ayarları</li>
+                            <li>Kullanıcı rolleri yönetimi</li>
+                            <li>Yeni dil, para birimi, rol tanımlama</li>
+                            <li>Güvenlik ayarları, loglar</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">⚙️</div>
+                        <h3>Operasyon</h3>
+                        <ul class="role-list">
+                            <li>Rezervasyon onay / red</li>
+                            <li>Tarih değişikliği, tekne değişikliği</li>
+                            <li>Müşteri taleplerini işleme</li>
+                            <li>Dinamik fiyat kurallarını uygulama</li>
+                            <li>Banner, promosyon yönetimi</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">💰</div>
+                        <h3>Muhasebe</h3>
+                        <ul class="role-list">
+                            <li>Ödeme durumlarını görme</li>
+                            <li>İade kayıtlarını görme</li>
+                            <li>Komisyon, tekne sahibi payı</li>
+                            <li>Fatura / hesap dökümü üretme</li>
+                            <li>Raporlama</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">✍️</div>
+                        <h3>Editör</h3>
+                        <ul class="role-list">
+                            <li>Blog, rota tanıtımları</li>
+                            <li>Tekne açıklamaları</li>
+                            <li>Fotoğraf başlıkları, çeviriler</li>
+                            <li>KVKK, sözleşme, SSS metinleri</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 13 - Operasyonun Günlük Hayatta Yaptıkları -->
+        <section class="slide" data-slide="13">
+            <div class="slide-content">
+                <h2 class="slide-title">Operasyonun Günlük Hayatta Yaptıkları</h2>
+                <div class="workflow-timeline">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Yeni Talep/Rezervasyon Geldiğinde</h3>
+                            <ul class="feature-list">
+                                <li>Sistem otomatik fiyat + müsaitlik kontrolünü yapar</li>
+                                <li>Operasyon rezervasyonu görür; gerekirse telefon/mail ile teyit alır</li>
+                                <li>Uygun değilse alternatif tarih / tekne önerir</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Ödeme Öncesi / Sonrası</h3>
+                            <ul class="feature-list">
+                                <li>Ödeme gelmezse müşteriye hatırlatma gönderir</li>
+                                <li>Ödeme geldiyse tekne sahibini bilgilendirir</li>
+                                <li>Gerekli evrakları ister</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Seyahat Öncesi</h3>
+                            <ul class="feature-list">
+                                <li>Check-in talimatlarını müşteriye iletir</li>
+                                <li>Hava koşullarını takip eder, gerekirse uyarı gönderir</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Seyahat Sırasında / Sonrasında</h3>
+                            <ul class="feature-list">
+                                <li>Sorun çıkarsa destek kanalından müdahale eder</li>
+                                <li>Dönüşte review sistemi varsa, yorum daveti gönderir</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slayt 14 - Sürekli İyileştirme -->
+        <section class="slide slide-final" data-slide="14">
+            <div class="slide-content">
+                <h2 class="slide-title">Sürekli İyileştirme</h2>
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Analiz ve Optimizasyon</h3>
+                        <ul class="feature-list">
+                            <li>Hangi filtreler daha çok kullanılıyor?</li>
+                            <li>Hangi tekneler çok görüntülenip az satıyor?</li>
+                            <li>Buna göre fiyat / içerik düzenlemesi yapar</li>
+                        </ul>
+                    </div>
+                    <div class="content-card">
+                        <h3>Dil ve Para Birimi Optimizasyonu</h3>
+                        <ul class="feature-list">
+                            <li>Hangi diller / para birimleriyle daha çok rezervasyon geliyor?</li>
+                            <li>Ona göre optimizasyon yapar</li>
+                            <li>Pazar analizi ve strateji geliştirme</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="final-message">
+                    <p>Bu sistem, operasyonel süreçleri optimize ederek müşteri deneyimini en üst seviyeye çıkarmayı hedefler.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="navigation">
+        <button class="nav-btn prev-btn" id="prevBtn" aria-label="Önceki slayt">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <div class="slide-indicator">
+            <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+        </div>
+        <button class="nav-btn next-btn" id="nextBtn" aria-label="Sonraki slayt">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <script src="is-surecleri-script.js"></script>
+</body>
+</html>
